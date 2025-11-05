@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosti Ka Prank ❤</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  p {
+    margin-bottom: 25px;
+    color: #cbd5e1;
+  }
+
+  .buttons { display: flex; gap: 15px; }
+
+  button {
+    font-size: 1rem;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .yes {
+    background: linear-gradient(90deg, #22c55e, #0ea5e9);
+    color: #012;
+    font-weight: bold;
+  }
+  .no {
+    background: #1e293b;
+    color: #fff;
+    position: relative;
+  }
+
+  .friend-page {
+    display: none;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+  }
+
+  .heart {
+    font-size: 3rem;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); color: #facc15; }
+    50% { transform: scale(1.3); color: #fbbf24; }
+  }
+
+  .btn {
+    margin-top: 30px;
+    background: #06b6d4;
+    color: #012;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn:hover { background: #0ea5a9; }
+
+  .floating-heart {
+    position: absolute;
+    bottom: 0;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="main">
+  <h1>Will you be my friend? 🤗</h1>
+  <p>Bas ek simple sawaal — batao na 😊</p>
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="friend-page" id="friendPage">
+  <div class="heart">💛</div>
+  <h1>I knew you were a good friend of mine!</h1>
+  <button class="btn" id="backBtn">Back</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/22/audio_9622f18e89.mp3?filename=happy-moment-145851.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const main = document.querySelector(".main");
+const friendPage = document.getElementById("friendPage");
+const backBtn = document.getElementById("backBtn");
+const bgMusic = document.getElementById("bgMusic");
+
+// random range helper
+const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('floating-heart');
+  heart.textContent = '💖';
+  heart.style.left = rand(0, 100) + 'vw';
+  heart.style.animationDuration = rand(4, 7) + 's';
+  heart.style.fontSize = rand(20, 40) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 600);
+
+// yes click
+yesBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  friendPage.style.display = "block";
+  bgMusic.play().catch(()=>{});
+});
+
+// back click
+backBtn.addEventListener("click", () => {
+  friendPage.style.display = "none";
+  main.style.display = "block";
+  bgMusic.pause();
+});
+
+// NO prank
+function moveNoBtn() {
+  const maxX = window.innerWidth - 150;
+  const maxY = window.innerHeight - 150;
+  const x = rand(0, maxX);
+  const y = rand(0, maxY);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoBtn);
+noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoBtn(); });
+noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoBtn(); }, { passive: false });
+</script>
+
+</body>
+</html>
